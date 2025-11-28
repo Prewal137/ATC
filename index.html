@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automata Toolkit</title>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h1>Automata Toolkit</h1>
+
+    <div class="nav">
+        <button id="nav-regex-btn" class="nav-btn active">Generate from Regex</button>
+        <button id="nav-manual-btn" class="nav-btn">Build NFA Manually</button>
+    </div>
+
+    <div id="regex-generator-page" class="page active-page">
+        <div class="input-section" style="width: 90%; margin-bottom: 20px;">
+            <h3>Create NFA & DFA from Regular Expression</h3>
+            <div class="input-group">
+                <input type="text" id="regex-input" placeholder="Enter Regex (e.g., (a|b)*c )" style="width: 70%;" />
+                <button id="regex-generate-btn">Generate</button>
+            </div>
+            <p>Use <b>|</b> for union, <b>*</b> for star. Concatenation is implicit (e.g., <b>ab</b>). Use <b>e</b> for epsilon (ε).</p>
+        </div>
+
+        <div class="container">
+            <div class="output-section">
+                <h2>Generated NFA</h2>
+                <div id="nfa-graph-regex" class="graph-container"></div>
+            </div>
+            <div class="output-section">
+                <h2>Generated DFA</h2>
+                <div id="dfa-graph-regex" class="graph-container"></div>
+                <h3>DFA Transition Table</h3>
+                <div id="dfa-table-regex"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="manual-converter-page" class="page">
+        <div class="container">
+            <div class="input-section">
+                <h2>1. Define your NFA</h2>
+                
+                <div class="input-group">
+                    <input type="text" id="state-input" placeholder="Enter state name (e.g., q0)" />
+                    <button id="add-state-btn">Add State</button>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="start-state-input" placeholder="Start State" />
+                    <button id="set-start-btn">Set Start</button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="final-state-input" placeholder="Final State" />
+                    <button id="add-final-btn">Add Final State</button>
+                </div>
+
+                <div class="input-group transition-group">
+                    <input type="text" id="from-state" placeholder="From State" />
+                    <input type="text" id="transition-symbol" placeholder="Symbol (use 'e' for ε)" />
+                    <input type="text" id="to-state" placeholder="To State" />
+                    <button id="add-transition-btn">Add Transition</button>
+                </div>
+
+                <button id="convert-btn-manual">Convert NFA to DFA</button>
+
+                <h3>NFA Visual Representation</h3>
+                <div id="nfa-graph-manual" class="graph-container"></div>
+            </div>
+
+            <div class="output-section">
+                <h2>2. Converted DFA</h2>
+
+                <h3>DFA Visual Representation</h3>
+                <div id="dfa-graph-manual" class="graph-container"></div>
+
+                <h3>DFA Transition Table</h3>
+                <div id="dfa-table-manual"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
